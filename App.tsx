@@ -1,45 +1,86 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState, useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { onAuthStateChanged, User } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
+import PaymentScreen from './PaymentScreen';
+// Reach directly into your subfolder to pull the clean, interactive screens
+import { auth, db } from './firebaseConfig';
+import AuthScreen from './Oooddriverapp-Customer/AuthScreen';
+import ProfileManagement from './Oooddriverapp-Customer/ProfileManagement';
+import RideRequestDashboard from './Oooddriverapp-Customer/RideRequestDashboard';
+import SupportScreen from './SupportScreen';
+import SettingsScreen from './SettingsScreen';
+// Some screens may not have proper TS props declared; coerce to any for navigation props.
+const Settings = SettingsScreen as any;
+export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [profileCompleted, setProfileCompleted] = useState<boolean>(false);
+const [currentScreen, setCurrentScreen] = useState('Dashboard');
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        try {
+          const userDoc = await getDoc(doc(db, "customers", currentUser.uid));
+          if (userDoc.exists() && userDoc.data()?.profileCompleted === true) {
+            setProfileCompleted(true);
+          } else {
+            setProfileCompleted(false);
+          }
+        } catch (error) {
+          console.error("Error reading backend user index: ", error);
+          setProfileCompleted(false);
+        }
+      } else {
+        setUser(null);
+        setProfileCompleted(false);
+      }
+      setLoading(false);
+    });
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+    return unsubscribe;
+  }, []);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
+        <ActivityIndicator size="large" color="#0000ff" />
+      </View>
+    );
+  }
+
+  if (!user) {
+    return <AuthScreen />;
+  }
+
+  if (!profileCompleted) {
+    return <ProfileManagement onComplete={() => setProfileCompleted(true)} />;
+  }
+
+  if (currentScreen === 'Profile') {
+    return <ProfileManagement onComplete={() => setCurrentScreen('Dashboard')} />;
+  }
+if (currentScreen === 'Payments') {
+    return <PaymentScreen onBack={() => setCurrentScreen('Dashboard')} />; 
+  }
+if (currentScreen === 'Support') {
+    return <SupportScreen onBack={() => setCurrentScreen('Dashboard')} />
+  }
+
+  if (currentScreen === 'Settings') {
+    return <SettingsScreen setCurrentScreen={setCurrentScreen} />;
+  }
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <RideRequestDashboard
+      navigation={{ navigate: () => {}, goBack: () => {} } as any}
+      navigateToProfile={() => setCurrentScreen('Profile')}
+      navigateToPayments={() => setCurrentScreen('Payments')}
+      navigateToSupport={() => setCurrentScreen('Support')}
+      navigateToSettings={() => setCurrentScreen('Settings')}
+    />
+  
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;

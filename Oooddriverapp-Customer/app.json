@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Oooddriverapp-Customer",
+    "slug": "Oooddriverapp-Customer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
