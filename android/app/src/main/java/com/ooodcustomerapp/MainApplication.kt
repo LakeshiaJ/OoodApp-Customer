@@ -1,4 +1,4 @@
-package com.ooodcustomerapp
+package com.Jo-licustomerapp
 
 import android.app.Application
 import com.facebook.react.PackageList
