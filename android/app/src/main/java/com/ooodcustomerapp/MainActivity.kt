@@ -1,4 +1,4 @@
-package com.Jo-licustomerapp
+package com.Jolicustomerapp
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

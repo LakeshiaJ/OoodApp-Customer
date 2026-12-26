@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.Jo-liCustomerApp"
+    namespace "com.JoliCustomerApp"
     defaultConfig {
-        applicationId "com.Jo-liCustomerApp"
+        applicationId "com.JoliCustomerApp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
