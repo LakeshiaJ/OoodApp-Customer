@@ -9,10 +9,11 @@ import {
   Dimensions,
   Image,
   ScrollView,
-  StyleSheet 
+ StyleSheet,
+  Platform,
 } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
-import { Ionicons } from '@expo/vector-icons';
+
+import MapView, { Marker } from './CustomerMap';import { Ionicons } from '@expo/vector-icons';
 
 // Backend / Service integration path:
 // Try one of these paths for your backend file:
@@ -66,7 +67,7 @@ async function getTripEstimateAndRadius(params: { pickup: { latitude: number; lo
   return { distanceKm, durationMin, estimatedFare, radiusKm };
 }
 // Constants matching your theme configuration
-const BRAND_PRIMARY = '#CD1818';
+const BRAND_PRIMARY = '#000000';
 const { width, height } = Dimensions.get('window');
 const MENU_WIDTH = width * 0.75; // Sidebar drawer covers 75% of screen width
 interface VehicleTier {
@@ -83,9 +84,9 @@ interface RideRequestDashboardProps {
   navigation: any;
 }
 const VEHICLE_CAROUSEL_DATA: VehicleTier[] = [
-  { id: '1', name: 'Oood Standard', multiplier: 1.0, icon: 'car' },
-  { id: '2', name: 'Oood Delivery Van', multiplier: 1.5, icon: 'bus' },
-  { id: '3', name: 'Oood Executive', multiplier: 2.2, icon: 'car-sport' },
+  { id: '1', name: 'jo-li Standard', multiplier: 1.0, icon: 'car' },
+  { id: '2', name: 'jo-li Delivery Van', multiplier: 1.5, icon: 'bus' },
+  { id: '3', name: 'jo-li Executive', multiplier: 2.2, icon: 'car-sport' },
 ];
 export default function RideRequestDashboard({
   navigateToProfile,
@@ -146,18 +147,24 @@ export default function RideRequestDashboard({
     <View style={styles.dashboardWrapper}>
       
       {/* 1. Underlying Base Layer Map Canvas Rendering */}
-      <MapView 
-        style={styles.fullScreenCanvas}
-        initialRegion={{
-          latitude: -1.2921, // Centered perfectly over Nairobi City
-          longitude: 36.8219,
-          latitudeDelta: 0.0922,
-          longitudeDelta: 0.0421,
-        }}
-      >
-        {/* Example pin drop instance */}
-        <Marker coordinate={{ latitude: -1.2921, longitude: 36.8219 }} title="Nairobi Center" />
-      </MapView>
+     {MapView ? (
+        <MapView
+          style={styles.fullScreenCanvas}
+          initialRegion={{
+            latitude: -1.2921, // Centered on Nairobi
+            longitude: 36.8219,
+            latitudeDelta: 0.0922,
+            longitudeDelta: 0.0421,
+          }}
+        >
+          {/* Example pin drop instance */}
+          {Marker && <Marker coordinate={{ latitude: -1.2921, longitude: 36.8219 }} />}
+        </MapView>
+      ) : (
+        <View style={[styles.fullScreenCanvas, { justifyContent: 'center', alignItems: 'center', backgroundColor: '#e5e7eb' }]}>
+          <Text>Map preview available on Android</Text>
+        </View>
+      )}
 
       {/* 2. Floating Header Navigation & Input Forms Stack Container */}
       <SafeAreaView style={styles.addressFormCardContainer} pointerEvents="box-none">
@@ -250,7 +257,7 @@ export default function RideRequestDashboard({
               alert("Network error connecting to backend.");
             }
           }}>
-          <Text style={styles.dispatchActionLabelButtonText}>REQUEST OOOD RIDE</Text>
+          <Text style={styles.dispatchActionLabelButtonText}>REQUEST JO-LI RIDE</Text>
         </TouchableOpacity>
       </View>
 

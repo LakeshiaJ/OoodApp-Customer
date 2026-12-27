@@ -43,7 +43,7 @@ const [loading, setLoading] = useState(false);
       if (isSignUp) {
         // Create a brand new authentication account profile
         await createUserWithEmailAndPassword(auth, email.trim(), password);
-        Alert.alert("Account Created", "Welcome to oooddriversapp! Let's set up your profile next.");
+        Alert.alert("Account Created", "Welcome to Jo-li! Let's set up your profile next.");
       } else {
         // Authenticate existing user records
         await signInWithEmailAndPassword(auth, email.trim(), password);
@@ -64,7 +64,7 @@ const [loading, setLoading] = useState(false);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.appTitle}>oooddriversapp</Text>
+      <Text style={styles.appTitle}>Jo-li</Text>
       <Text style={styles.subHeaderLabel}>{isSignUp ? "Create an account to start moving" : "Sign in to continue"}</Text>
 
       {/* Interactive Input Form Control Modules */}
@@ -113,11 +113,11 @@ const [loading, setLoading] = useState(false);
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', padding: 26, backgroundColor: '#fff' },
-  appTitle: { fontSize: 34, fontWeight: '900', textAlign: 'center', color: '#CD1818', letterSpacing: -1 },
+  appTitle: { fontSize: 34, fontWeight: '900', textAlign: 'center', color: '#000000', letterSpacing: -1 },
   subHeaderLabel: { fontSize: 16, color: '#666', textAlign: 'center', marginBottom: 35, marginTop: 4, fontWeight: '500' },
   formInputField: { borderWidth: 1, borderColor: '#EBEBEB', padding: 16, borderRadius: 14, marginBottom: 16, fontSize: 16, backgroundColor: '#FAFAFA', color: '#333' },
-  primaryActionButton: { backgroundColor: '#CD1818', padding: 18, borderRadius: 14, alignItems: 'center', marginTop: 10, shadowColor: '#CD1818', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 3 },
-  disabledButtonState: { backgroundColor: '#E0A8A8' },
+  primaryActionButton: { backgroundColor: '#000000', padding: 18, borderRadius: 14, alignItems: 'center', marginTop: 10, shadowColor: '#CD1818', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 3 },
+  disabledButtonState: { backgroundColor: '#888888' },
   actionButtonTextLabel: { color: '#fff', fontSize: 16, fontWeight: 'bold', letterSpacing: 0.5 },
   toggleLinkWrapper: { marginTop: 24, padding: 10 },
   contextToggleLinkText: { textAlign: 'center', color: '#555', fontSize: 14, fontWeight: '600' }
